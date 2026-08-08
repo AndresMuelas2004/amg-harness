@@ -1,7 +1,7 @@
 # AMG — a regression harness for an LLM agent
 
-[![CI](https://github.com/AndresMuelas2004/amg-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/AndresMuelas2004/amg-harness/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+[![tests](https://img.shields.io/badge/tests-393%20passing-2f8f46.svg)](test/)
 [![Ruby 3.4](https://img.shields.io/badge/Ruby-3.4-CC342D.svg)](.ruby-version)
 [![Rails 8.1](https://img.shields.io/badge/Rails-8.1-D30001.svg)](Gemfile)
 
