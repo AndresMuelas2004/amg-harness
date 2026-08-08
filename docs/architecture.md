@@ -104,7 +104,7 @@ is **`docs/views.md`**. Read it before building or changing a screen.
 
 ## Git & CI
 
-- Branch off `master`; open a PR against it. `master` stays green.
+- Branch off `main`; open a PR against it. `main` stays green.
 - CI (GitHub Actions) runs on every PR: tests, RuboCop, Brakeman, dependency
   audits, and the locale-sync check (i18n-tasks). The local equivalent is the
   "before done" command above.

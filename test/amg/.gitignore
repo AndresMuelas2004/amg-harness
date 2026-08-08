@@ -9,3 +9,8 @@ results/cmp-inputs/
 # into scenarios.yml by hand. The pattern keeps the two hand-written files that live
 # directly in generated/ — seeded-world.md and axes.md.
 generated/*/
+# One exception, on purpose: this repository ships a real batch as the worked example of
+# the amg-escenarios pipeline — research, gaps, the blind roles' output and the surviving
+# candidates. Nothing reads it; it is there so the pipeline can be inspected without
+# spending a token. See the guided tour in the root README.
+!generated/2026-08-07/

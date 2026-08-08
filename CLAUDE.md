@@ -5,6 +5,9 @@
   *why*). Read it before your first change.
 - `docs/views.md` — how we build screens (tokens, CSS map, reusable components).
   Read it before building or changing a screen.
+- `.claude/skills/amg/SKILL.md` — AMG, the chat agent's development and regression
+  harness. Read it before touching `app/models/llm/**`; never run `amg:run` without
+  the developer's explicit yes (real LLM calls cost money).
 
 ## Non-negotiables
 - `bin/rails test && bin/rubocop && bin/brakeman -q` green before "done" — this is CI.

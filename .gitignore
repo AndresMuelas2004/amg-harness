@@ -36,13 +36,9 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
-# Personal Claude Code skills & agents, local to this machine/user (not shared with collaborators)
-/.claude/skills/arranque/
-/.claude/skills/consulta-ruby-llm/
-/.claude/skills/implementar-feature/
-/.claude/agents/planificador-feature.md
-/.claude/agents/implementador-dominio.md
-/.claude/agents/implementador-web.md
+# Per-machine Claude Code state. The shared part of .claude/ — the AMG skills and
+# subagents — IS tracked: it is half of the harness.
+/.claude/settings.local.json
 
 # Personal workbench: local-only auxiliary files (plans, snippets, notes). Not shared.
 /.workbench/
