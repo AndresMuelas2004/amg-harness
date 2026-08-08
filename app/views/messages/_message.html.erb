@@ -1,0 +1,10 @@
+<%# Renders a persisted message. Tool-call / tool-result messages carry no user-
+    facing text and are not shown; only the conversation (user + assistant) is. %>
+<% case message.role.to_s %>
+<% when "user" %>
+  <%= render "messages/user", message: message %>
+<% when "assistant" %>
+  <% if message.content.present? %>
+    <%= render "messages/assistant", message: message %>
+  <% end %>
+<% end %>

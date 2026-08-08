@@ -1,0 +1,7 @@
+<%# One row of the nutritional label: a label on the left, a decimal value on the
+    right. Pass `sub:` for an indented "of which…" child (saturates, sugars). %>
+<div class="nutrients__row <%= "nutrients__row--sub" if local_assigns[:sub] %>">
+  <%= form.label field, local_assigns[:sub], class: "nutrients__label" %>
+  <%= form.number_field field, class: "field__control nutrients__control",
+        step: "any", min: 0, inputmode: "decimal" %>
+</div>

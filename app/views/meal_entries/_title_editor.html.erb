@@ -1,0 +1,30 @@
+<%# Inline reference editor for a meal's text: a native <textarea> over a
+    highlight backdrop, with catalog autocomplete that links (blue) matching
+    words. Shared by the entry surface (edit) and the diary quick-add (create).
+    Locals: form, meal_entry; optional autofocus, placeholder, aria_label.
+    See docs/views.md. %>
+<div class="canvas"
+     data-controller="meal-items"
+     data-meal-items-catalog-value="<%= food_catalog_json %>"
+     data-meal-items-hint-value="<%= t("meal_entries.form.from_catalog") %>"
+     data-meal-items-unlink-value="<%= t("meal_entries.form.unlink") %>">
+  <div class="canvas__box">
+    <div class="canvas__backdrop" data-meal-items-target="backdrop" aria-hidden="true"></div>
+    <%= form.text_area :title, class: "canvas__input", rows: 2, required: true,
+          autofocus: local_assigns[:autofocus], placeholder: local_assigns[:placeholder],
+          "aria-label": local_assigns[:aria_label], spellcheck: "false", autocomplete: "off",
+          data: { meal_items_target: "input",
+                  action: "input->meal-items#onInput click->meal-items#onCaret " \
+                           "keyup->meal-items#onCaret keydown->meal-items#onKeydown " \
+                           "scroll->meal-items#onScroll blur->meal-items#onBlur" } %>
+    <div class="sugg" data-meal-items-target="suggestions" role="listbox"></div>
+  </div>
+
+  <p class="field__hint"><%= t("meal_entries.form.title_hint") %></p>
+
+  <div class="ref-list" data-meal-items-target="refs">
+    <% meal_entry.meal_items.select { |i| i.food_id && i.text_start }.each_with_index do |item, index| %>
+      <%= render "meal_entries/reference", item: item, index: index %>
+    <% end %>
+  </div>
+</div>

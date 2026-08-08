@@ -1,0 +1,49 @@
+<%# A saved training block, read-only: it wears the saved tint so it reads apart
+    from a white draft, and carries its own Editar + red delete. Each card is its
+    own turbo-frame, so editing one never disturbs the rest. Local: training_block. %>
+<%= turbo_frame_tag training_block do %>
+  <article class="block-card block-card--saved">
+    <h3 class="block-card__name"><%= training_block.name %></h3>
+
+    <% if training_block.description.present? %>
+      <p class="block-card__desc"><%= training_block.description %></p>
+    <% end %>
+
+    <% if training_block.days.any? %>
+      <ul class="block-card__days">
+        <% training_block.days.each do |day| %>
+          <li class="tag"><%= t("training_blocks.day_names.#{day}") %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% if training_block.schedule.present? || training_block.frequency.present? %>
+      <dl class="block-card__meta">
+        <% if training_block.schedule.present? %>
+          <div>
+            <dt><%= t(".schedule_label") %></dt>
+            <dd><%= training_block.schedule %></dd>
+          </div>
+        <% end %>
+        <% if training_block.frequency.present? %>
+          <div>
+            <dt><%= t(".frequency_label") %></dt>
+            <dd><%= training_block.frequency %></dd>
+          </div>
+        <% end %>
+      </dl>
+    <% end %>
+
+    <div class="block-card__actions">
+      <%= link_to edit_training_block_path(training_block), class: "btn btn--ghost btn--sm" do %>
+        <%= render "shell/icon", name: "pen" %>
+        <%= t(".edit") %>
+      <% end %>
+      <%= button_to training_block_path(training_block), method: :delete,
+            class: "block-card__delete", aria: { label: t(".delete") },
+            form: { data: { turbo_confirm: t(".delete_confirm") } } do %>
+        <%= render "shell/icon", name: "trash" %>
+      <% end %>
+    </div>
+  </article>
+<% end %>

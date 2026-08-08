@@ -1,0 +1,8 @@
+<%# Same result banner as create's own reply, but food_fields is left untouched:
+    re-rendering it here would stamp blanks over whatever the person had typed,
+    since a throttled request never reached the merge in the controller. %>
+<%= turbo_stream.replace "extraction_result" do %>
+  <div id="extraction_result">
+    <%= render "result", result: @result %>
+  </div>
+<% end %>

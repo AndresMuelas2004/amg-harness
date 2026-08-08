@@ -1,0 +1,77 @@
+<%# The hub. No top app bar (its greeting is the heading). The goal is set here
+    (one button_to per option, no JS); the other sections are link cards; the
+    agent is the dark card docked at the bottom. See views.md. %>
+<div class="home">
+  <div class="home-hub">
+    <div class="greet">
+      <h1 class="greet__title"><%= t("home.show.title") %></h1>
+      <%= link_to settings_path, class: "topbar__btn", aria: { label: t("nav.settings") } do %>
+        <%= render "shell/icon", name: "settings" %>
+      <% end %>
+    </div>
+
+    <div class="hub">
+      <%# Native <details> disclosure — collapsible with no JS. Open by default
+          only when no goal is set yet (an invitation to choose). %>
+      <details class="hub-card hub-card--goal"<%= " open" if Current.user.goal.nil? %>>
+        <summary class="hub-card__row">
+          <span class="hub-tile"><%= render "shell/icon", name: "goal" %></span>
+          <div class="hub-card__body">
+            <div class="hub-card__title"><%= t("home.goal.title") %></div>
+            <% if Current.user.goal %>
+              <div class="hub-card__sub"><%= t("home.goal.current", goal: t("home.goals.#{Current.user.goal}")) %></div>
+            <% else %>
+              <div class="hub-card__sub"><%= t("home.goal.none") %></div>
+            <% end %>
+          </div>
+          <span class="hub-card__chev hub-card__chev--toggle"><%= render "shell/icon", name: "chevron_down" %></span>
+        </summary>
+
+        <div class="goal-opts">
+          <% %w[cut bulk balanced].each do |goal| %>
+            <% active = Current.user.goal == goal %>
+            <%= button_to goal_path, method: :patch, params: { user: { goal: goal } },
+                  class: "goal-opt#{' goal-opt--active' if active}",
+                  aria: { pressed: active } do %>
+              <%= render "shell/icon", name: goal %>
+              <span class="goal-opt__label"><%= t("home.goals.#{goal}") %></span>
+              <span class="goal-opt__check"><%= render "shell/icon", name: "check" %></span>
+            <% end %>
+          <% end %>
+        </div>
+      </details>
+
+      <% [
+           { key: "theory",   icon: "theory",   path: theory_path },
+           { key: "profile",  icon: "profile",  path: profile_path },
+           { key: "foods",    icon: "apple",    path: foods_path },
+           { key: "diary",    icon: "history",  path: diary_path },
+           { key: "training", icon: "training", path: edit_training_profile_path }
+         ].each do |card| %>
+        <%= link_to card[:path], class: "hub-card hub-card--link" do %>
+          <div class="hub-card__row">
+            <span class="hub-tile"><%= render "shell/icon", name: card[:icon] %></span>
+            <div class="hub-card__body">
+              <div class="hub-card__title"><%= t("home.cards.#{card[:key]}.title") %></div>
+              <div class="hub-card__sub"><%= t("home.cards.#{card[:key]}.sub") %></div>
+            </div>
+            <span class="hub-card__chev"><%= render "shell/icon", name: "forward" %></span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="home-dock">
+    <%= link_to agent_path, class: "hub-card hub-card--agent" do %>
+      <div class="hub-card__row">
+        <span class="hub-tile"><%= render "shell/icon", name: "robot" %></span>
+        <div class="hub-card__body">
+          <div class="hub-card__title"><%= t("home.cards.agent.title") %></div>
+          <div class="hub-card__sub"><%= t("home.cards.agent.sub") %></div>
+        </div>
+        <span class="hub-card__chev"><%= render "shell/icon", name: "forward" %></span>
+      </div>
+    <% end %>
+  </div>
+</div>

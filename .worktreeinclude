@@ -1,0 +1,22 @@
+# Ficheros gitignorados que se copian a cada git worktree nuevo.
+# Sintaxis de .gitignore. Un fichero solo se copia si casa con algún patrón de
+# aquí Y además está gitignorado, así que los ficheros trackeados nunca se
+# duplican. Ver https://code.claude.com/docs/en/worktrees
+#
+# Todos los patrones van anclados con "/" inicial: los worktrees viven dentro
+# del propio repo (/.claude/worktrees/), y un patrón suelto como "storage/"
+# casaría también con el storage/ de cada worktree.
+
+# Sin esta clave Rails no descifra las credenciales y el servidor no arranca.
+/config/master.key
+
+# Blobs de Active Storage referenciados por la copia de la base de datos: sin
+# ellos las fotos de comidas aparecen rotas en el worktree.
+/storage/
+
+# Skills y agentes personales de esta máquina (no compartidos con el repo).
+/.claude/skills/
+/.claude/agents/
+
+# Banco de trabajo local: planes, snippets y notas.
+/.workbench/

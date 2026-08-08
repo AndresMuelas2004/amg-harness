@@ -1,0 +1,83 @@
+<%# Inline line icons for navigation. Local: name (section key). %>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <% case name %>
+  <% when "agent" %>
+    <path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.6-.8L3 21l1.8-5.9A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/>
+  <% when "diary" %>
+    <path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
+    <path d="M9 7h7M9 11h7M9 15h4"/>
+  <% when "foods" %>
+    <path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18"/>
+    <path d="M16 3c-1 1-2 3-2 5a2 2 0 0 0 2 2h1v8"/>
+  <% when "theory" %>
+    <path d="M12 6C10 4.5 7 4.5 4 5v13c3-.5 6-.5 8 1 2-1.5 5-1.5 8-1V5c-3-.5-6-.5-8 1z"/>
+    <path d="M12 7v12"/>
+  <% when "profile" %>
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>
+  <% when "plus" %>
+    <path d="M12 5v14M5 12h14"/>
+  <% when "back" %>
+    <path d="M15 18l-6-6 6-6"/>
+  <% when "forward" %>
+    <path d="M9 18l6-6-6-6"/>
+  <% when "camera" %>
+    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l2-3h8l2 3h3a2 2 0 0 1 2 2z"/>
+    <circle cx="12" cy="13" r="4"/>
+  <% when "chevron_down" %>
+    <path d="M6 9l6 6 6-6"/>
+  <% when "trash" %>
+    <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7"/>
+  <% when "check" %>
+    <path d="M20 6L9 17l-5-5"/>
+  <% when "alert" %>
+    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+    <path d="M12 9v4M12 17h.01"/>
+  <% when "x" %>
+    <path d="M6 6l12 12M18 6L6 18"/>
+  <% when "search" %>
+    <circle cx="11" cy="11" r="7"/>
+    <path d="M21 21l-4.3-4.3"/>
+  <% when "pen" %>
+    <path d="M12 20h9"/>
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>
+  <% when "signout" %>
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+    <path d="M16 17l5-5-5-5M21 12H9"/>
+  <% when "home" %>
+    <path d="M4 11l8-7 8 7"/>
+    <path d="M6 9.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/>
+  <% when "goal" %>
+    <circle cx="12" cy="12" r="8"/>
+    <circle cx="12" cy="12" r="4"/>
+    <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+  <% when "cut" %>
+    <path d="M12 3c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.3.5-2.3 1-3 .4 1 1.2 1.4 1.7 1.4-.7-2 .3-4.4 1.3-6.4z"/>
+  <% when "bulk" %>
+    <path d="M6.5 8v8M17.5 8v8M4 10v4M20 10v4M6.5 12h11"/>
+  <% when "balanced" %>
+    <path d="M12 4v16M6 20h12M6 7l6-1.5L18 7M6 7 3.5 13a2.7 2.7 0 0 0 5 0L6 7zM18 7l-2.5 6a2.7 2.7 0 0 0 5 0L18 7z"/>
+  <% when "apple" %>
+    <path d="M12 8c-1.2-2-3.4-2.7-5.2-1.6C4.8 7.6 4.6 11 6 14c.9 2 2.2 3.6 3.8 3.6M12 8c1.2-2 3.4-2.7 5.2-1.6C19.2 7.6 19.4 11 18 14c-.9 2-2.2 3.6-3.8 3.6M12 8V4.5c0-1 .8-1.8 1.9-1.9"/>
+  <% when "history" %>
+    <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8M3 4v4h4M12 8v4l3 2"/>
+  <% when "robot" %>
+    <rect x="5" y="8" width="14" height="11" rx="3"/>
+    <path d="M12 4.5V8M9 13h.01M15 13h.01M9.5 16h5M2.5 12v2M21.5 12v2"/>
+    <circle cx="12" cy="3.5" r="1.3"/>
+  <% when "heart" %>
+    <path d="M20.8 8.6c0 4.5-6.3 8.8-8.8 10.4-2.5-1.6-8.8-5.9-8.8-10.4A4.3 4.3 0 0 1 12 6.2a4.3 4.3 0 0 1 8.8 2.4z"/>
+  <% when "settings" %>
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82A1.65 1.65 0 0 0 3 13.09H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.36.4.66.74.85.29.17.62.26.96.26H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  <% when "calendar" %>
+    <rect x="3" y="4.5" width="18" height="16.5" rx="2"/>
+    <path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>
+  <% when "training" %>
+    <%# A barbell: end plates, a connecting bar, inner collars. Plates sized to fill
+        the icon box like the other line icons (they read too small when shorter). %>
+    <rect x="2.5" y="7" width="3.5" height="10" rx="1.5"/>
+    <rect x="18" y="7" width="3.5" height="10" rx="1.5"/>
+    <path d="M6 12h12M8.5 8v8M15.5 8v8"/>
+  <% end %>
+</svg>

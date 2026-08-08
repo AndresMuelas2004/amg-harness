@@ -1,0 +1,58 @@
+<%# The block form — the same fields for a brand-new draft and for editing a saved
+    block; form_with picks POST create vs PATCH update. It stays white so an
+    editable card always reads apart from a saved one. "Descartar" navigates this
+    frame back to the training screen, which empties the draft slot (nothing was
+    ever persisted) or restores the saved card. Local: training_block. %>
+<%= form_with model: training_block, html: { class: "block-card" } do |form| %>
+  <% if training_block.errors.any? %>
+    <div class="banner banner--error"><%= t(".error_banner") %></div>
+  <% end %>
+
+  <div class="field <%= "field--error" if training_block.errors[:name].any? %>">
+    <%= form.label :name, t(".name_label"), class: "field__label" %>
+    <%= form.text_field :name, class: "field__control", required: true,
+          placeholder: t(".name_placeholder") %>
+    <% training_block.errors[:name].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, t(".description_label"), class: "field__label" %>
+    <%= form.text_area :description, class: "field__control", rows: 2,
+          placeholder: t(".description_placeholder") %>
+  </div>
+
+  <div class="field">
+    <span class="field__label"><%= t(".days_label") %></span>
+    <div class="chips chips--days">
+      <%# A hidden "" keeps the param present so deselecting every day clears it. %>
+      <%= form.hidden_field :days, multiple: true, value: "", id: nil %>
+      <% TrainingBlock::DAYS.each do |day| %>
+        <label class="chip-toggle">
+          <%= form.check_box :days,
+                { multiple: true, include_hidden: false, id: nil, class: "chip-toggle__input",
+                  "aria-label": t("training_blocks.day_names.#{day}") },
+                day %>
+          <span class="chip-toggle__pill"><%= t("training_blocks.days.#{day}") %></span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <%= form.label :schedule, t(".schedule_label"), class: "field__label" %>
+      <%= form.text_field :schedule, class: "field__control", placeholder: t(".schedule_placeholder") %>
+    </div>
+    <div class="field">
+      <%= form.label :frequency, t(".frequency_label"), class: "field__label" %>
+      <%= form.text_field :frequency, class: "field__control", placeholder: t(".frequency_placeholder") %>
+    </div>
+  </div>
+
+  <div class="block-card__actions">
+    <%= link_to t(".cancel"), edit_training_profile_path, class: "btn btn--ghost btn--sm" %>
+    <%= form.submit t(".submit"), class: "btn btn--primary btn--sm" %>
+  </div>
+<% end %>

@@ -1,0 +1,5 @@
+<%# The draft slot's contents: a blank block form. Loaded into the training
+    screen's `new_training_block` frame by "Añadir bloque". %>
+<%= turbo_frame_tag :new_training_block do %>
+  <%= render "form", training_block: @training_block %>
+<% end %>

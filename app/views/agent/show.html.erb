@@ -1,0 +1,33 @@
+<% content_for :page_title, t(".title") %>
+<% content_for :topbar_back, root_path %>
+<% turbo_refreshes_with(method: :morph, scroll: :preserve) %>
+
+<div class="agent" data-controller="auto-scroll resync">
+  <%# turbo-permanent so the resync morph never drops the very subscription it
+      just recovered (which would loop the refresh). %>
+  <%= turbo_stream_from [ @chat, :messages ], id: "chat_stream",
+        data: { turbo_permanent: true, resync_target: "source" } %>
+
+  <div id="messages" class="agent__messages">
+    <% if @messages.empty? %>
+      <div id="agent_empty" class="agent-empty">
+        <p class="eyebrow"><%= t(".eyebrow") %></p>
+        <h2 class="agent-empty__title"><%= t(".empty_title") %></h2>
+        <p class="agent-empty__hint"><%= t(".empty_hint") %></p>
+      </div>
+    <% end %>
+
+    <%= render partial: "messages/message", collection: @messages, as: :message %>
+
+    <%# A turn is pending when the user spoke last — keep the thinking indicator
+        up across reloads and resyncs instead of leaving dead air until the
+        answer's broadcast lands. %>
+    <% if @messages.last&.role.to_s == "user" %>
+      <%= render "messages/stream" %>
+    <% else %>
+      <div id="answer_stream"></div>
+    <% end %>
+  </div>
+
+  <%= render "shell/composer" %>
+</div>

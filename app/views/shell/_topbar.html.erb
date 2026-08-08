@@ -1,0 +1,23 @@
+<%# Vía A app bar: an optional back button, the section title (index screens
+    only — detail screens omit it), and the screen's contextual actions. Renders
+    nothing when a screen fills no slot (the Home hub: its greeting is the
+    heading). %>
+<% if content_for?(:page_title) || content_for?(:topbar_back) || content_for?(:topbar_actions) %>
+<header class="topbar<%= " topbar--detail" if content_for?(:topbar_back) %>">
+  <% if content_for?(:topbar_back) %>
+    <%= link_to content_for(:topbar_back), class: "topbar__btn", aria: { label: t("shell.back") } do %>
+      <%= render "shell/icon", name: "back" %>
+    <% end %>
+  <% end %>
+
+  <% if content_for?(:page_title) %>
+    <h1 class="topbar__title"><%= content_for(:page_title) %></h1>
+  <% else %>
+    <span class="topbar__spacer"></span>
+  <% end %>
+
+  <% if content_for?(:topbar_actions) %>
+    <div class="topbar__actions"><%= yield :topbar_actions %></div>
+  <% end %>
+</header>
+<% end %>

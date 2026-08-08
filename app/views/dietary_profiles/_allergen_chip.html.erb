@@ -1,0 +1,7 @@
+<%# One allergen toggle chip. `selected` is the profile's current allergen list. %>
+<label class="chip-toggle">
+  <%= check_box_tag "dietary_profile[allergens][]", allergen,
+        selected.include?(allergen),
+        id: "allergen_#{allergen}", class: "chip-toggle__input" %>
+  <span class="chip-toggle__pill"><%= t("dietary_profiles.allergens.#{allergen}") %></span>
+</label>

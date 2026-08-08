@@ -1,0 +1,43 @@
+<%# Training profile: a free-text summary of how you train + an optional list of
+    detailed blocks. The summary auto-saves as you type (Stimulus `autosave`), with
+    a fallback submit kept for JS off; each block saves itself through its own
+    turbo-frame — see docs/views.md. %>
+<% content_for :page_title, t(".title") %>
+<% content_for :topbar_back, root_path %>
+
+<%= form_with model: @training_profile, url: training_profile_path, method: :patch,
+      html: { id: "training_profile_form" },
+      data: { controller: "autosave", action: "turbo:submit-end->autosave#saved" } do |form| %>
+  <div class="field">
+    <%= form.label :notes, t(".notes_label"), class: "field__label" %>
+    <%= form.text_area :notes, class: "field__control", rows: 4,
+          placeholder: t(".notes_placeholder"),
+          data: { action: "input->autosave#schedule blur->autosave#saveNow" } %>
+    <div class="autosave">
+      <span class="field__hint"><%= t(".notes_hint") %></span>
+      <span class="autosave__status" data-autosave-target="status" hidden><%= t(".saved_inline") %></span>
+    </div>
+    <%= form.submit t(".submit"), class: "btn btn--primary btn--sm", data: { autosave_target: "fallback" } %>
+  </div>
+<% end %>
+
+<section class="training-blocks">
+  <div class="training-blocks__head">
+    <h2 class="training-blocks__title"><%= t(".blocks_title") %></h2>
+    <p class="training-blocks__sub"><%= t(".blocks_sub") %></p>
+  </div>
+
+  <div class="block-list" id="training_blocks">
+    <%= render @training_profile.training_blocks %>
+  </div>
+
+  <%# The draft slot: "Añadir bloque" loads the block form in here. It is never
+      persisted, so leaving the screen simply drops whatever was being typed. %>
+  <%= turbo_frame_tag :new_training_block %>
+
+  <%= link_to new_training_block_path, class: "btn btn--ghost btn--block",
+        data: { turbo_frame: "new_training_block" } do %>
+    <%= render "shell/icon", name: "plus" %>
+    <%= t(".add_block") %>
+  <% end %>
+</section>

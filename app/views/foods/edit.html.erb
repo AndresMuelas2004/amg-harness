@@ -1,0 +1,11 @@
+<% content_for :topbar_back, foods_path %>
+<% content_for :topbar_actions do %>
+  <%= button_to food_path(@food), method: :delete, class: "topbar__btn topbar__btn--danger",
+        aria: { label: t(".delete") },
+        form: { data: { turbo_confirm: t(".delete_confirm") } } do %>
+    <%= render "shell/icon", name: "trash" %>
+  <% end %>
+  <button type="submit" form="food_form" class="btn btn--primary btn--sm"><%= t("foods.form.submit") %></button>
+<% end %>
+
+<%= render "form", food: @food %>

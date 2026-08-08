@@ -1,0 +1,15 @@
+# Values are set explicitly (fixtures bypass the snapshot callback). An inline
+# reference covering "Salmón" (chars 0..5) of today_lunch's "Salmón con patatas".
+lunch_salmon:
+  meal_entry: today_lunch
+  food: salmon
+  name: Salmón fresco
+  unit: g
+  calories: 208
+  protein_g: 20
+  text_start: 0
+  text_length: 6
+
+lunch_free:
+  meal_entry: today_lunch
+  name: un chorro de aceite

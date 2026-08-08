@@ -1,0 +1,20 @@
+<%# What the model made of the photos: the headline, and whatever got in its way.
+    The values it read ARE the answer — they land in the fields below, where they
+    can be checked against the photo and corrected.
+
+    A missing-photo or rate-limited response never attempted a read, so the
+    "unreadable" headline would be lying about what happened. Paint the issue's
+    own text as the banner instead — it already says everything there is to say —
+    and skip the issues list, since the titular *is* the one issue. %>
+<% no_read_attempted = [ [ :no_photos ], [ :rate_limited ] ].include?(result.issues) %>
+<div class="banner banner--<%= no_read_attempted ? "warn" : { ok: "notice", partial: "warn", unreadable: "error" }.fetch(result.status) %>">
+  <%= no_read_attempted ? t("foods.extraction.issues.#{result.issues.first}") : t("foods.extraction.#{result.status}") %>
+</div>
+
+<% if result.issues.any? && !no_read_attempted %>
+  <ul class="extraction__issues">
+    <% result.issues.each do |code| %>
+      <li><%= t("foods.extraction.issues.#{code}") %></li>
+    <% end %>
+  </ul>
+<% end %>

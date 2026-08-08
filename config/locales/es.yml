@@ -1,0 +1,390 @@
+es:
+  activerecord:
+    attributes:
+      user:
+        email_address: "Correo electrónico"
+        password: "Contraseña"
+        password_confirmation: "Confirmación de contraseña"
+        name: "Nombre"
+        sex: "Sexo"
+        date_of_birth: "Fecha de nacimiento"
+        height_cm: "Altura"
+        weight_kg: "Peso"
+        language: "Idioma"
+        current_password: "Contraseña actual"
+      food:
+        name: "Nombre"
+        brand: "Marca"
+        description: "Descripción"
+        serving_kind: "Referencia"
+        calories: "Calorías (kcal)"
+        protein_g: "Proteína (g)"
+        carbs_g: "Carbohidratos (g)"
+        fat_g: "Grasas (g)"
+        saturated_fat_g: "Grasas saturadas (g)"
+        sugars_g: "Azúcares (g)"
+        fiber_g: "Fibra (g)"
+        salt_g: "Sal (g)"
+      meal_entry:
+        title: "Título"
+        description: "Descripción"
+        meal_type: "Tipo de comida"
+        eaten_at: "Fecha y hora"
+    errors:
+      models:
+        user:
+          attributes:
+            date_of_birth:
+              future: "no puede ser una fecha futura"
+  nav:
+    home: "Inicio"
+    agent: "Agente"
+    diary: "Mis comidas"
+    foods: "Preferencias alimenticias"
+    training: "Entrenamiento"
+    theory: "Teoría"
+    profile: "Datos personales"
+    settings: "Ajustes"
+    toggle_sidebar: "Contraer barra lateral"
+    sign_out: "Cerrar sesión"
+  shell:
+    agent_dock:
+      label: "fitnesBot"
+    composer:
+      label: "Escribe al agente"
+      placeholder: "Escribe al agente…"
+      attach: "Añadir adjunto"
+      send: "Enviar"
+    toast:
+      dismiss: "Cerrar"
+    back: "Volver"
+  auth:
+    google: "Continuar con Google"
+    or: "o"
+    google_failure: "No hemos podido iniciar tu sesión con Google. Inténtalo de nuevo."
+    brand:
+      pitch: "Nutrición con la que solo tienes que hablar."
+      subtitle: "Registra tus comidas hablando o escribiendo. Sin hojas de macros, sin fricción."
+  agent:
+    thinking: "Pensando…"
+    error: "Algo ha fallado. Vuelve a intentarlo."
+    show:
+      title: "Agente"
+      eyebrow: "FitMeal"
+      empty_title: "¿Qué has comido?"
+      empty_hint: "Cuéntame tus comidas, pregúntame sobre tu nutrición o registra tu día. Estoy aquí para ayudarte."
+  home:
+    show:
+      title: "FitMeal"
+    goal:
+      title: "Objetivo"
+      current: "Actualmente: %{goal}"
+      none: "Elige tu objetivo"
+    goals:
+      balanced: "Dieta equilibrada"
+      bulk: "Volumen"
+      cut: "Corte"
+    cards:
+      theory:
+        title: "Teoría"
+        sub: "Entiende cada enfoque"
+      profile:
+        title: "Datos personales"
+        sub: "Edad, peso y altura"
+      foods:
+        title: "Preferencias alimenticias"
+        sub: "Tu catálogo y tus gustos"
+      training:
+        title: "Entrenamiento"
+        sub: "Tu rutina y horarios"
+      diary:
+        title: "Mis comidas"
+        sub: "Registra y revisa lo que comes"
+      agent:
+        title: "fitnesBot"
+        sub: "Tu asistente de fitness con IA"
+  goals:
+    update:
+      saved: "Objetivo actualizado."
+      invalid: "No hemos podido cambiar tu objetivo."
+  diary:
+    show:
+      title: "Mis comidas"
+      today: "Hoy"
+      yesterday: "Ayer"
+      prev_day: "Día anterior"
+      next_day: "Día siguiente"
+      calendar: "Ver calendario"
+      register: "Registrar comida"
+      quick_placeholder: "¿Qué comiste?"
+      empty_body: "Nada registrado este día — empieza arriba con un título."
+    calendar:
+      title: "Calendario"
+      prev_month: "Mes anterior"
+      next_month: "Mes siguiente"
+  meal_entries:
+    form:
+      error_banner: "Corrige los errores señalados."
+      title_label: "¿Qué comiste?"
+      title_hint: "Escríbelo con tus palabras; enlaza alimentos de tu catálogo desde la 3.ª letra."
+      meal_type_label: "Tipo"
+      note_label: "Nota"
+      from_catalog: "Catálogo"
+      unlink: "Quitar enlace"
+      submit: "Guardar"
+      delete: "Eliminar comida"
+      delete_confirm: "¿Eliminar esta comida?"
+    meal_types:
+      breakfast: "Desayuno"
+      lunch: "Comida"
+      snack: "Snack"
+      dinner: "Cena"
+    create:
+      saved: "Comida guardada."
+      invalid: "Ponle un título a la comida."
+    update:
+      saved: "Comida actualizada."
+    destroy:
+      removed: "Comida eliminada."
+  date:
+    formats:
+      diary_day: "%A, %-d %b"
+      diary_day_short: "%-d %b"
+      calendar_month: "%B %Y"
+      calendar_weekday: "%a"
+  foods:
+    index:
+      title: "Preferencias alimenticias"
+      tastes_title: "Gustos y restricciones"
+      tastes_sub: "Tus gustos, alergias y notas de salud"
+      new: "Nuevo alimento"
+      empty_title: "Aún no tienes alimentos"
+      empty_body: "Guarda los que comes a menudo (con una foto) para reutilizarlos al registrar tus comidas."
+    edit:
+      delete: "Eliminar alimento"
+      delete_confirm: "¿Eliminar este alimento? No afectará a las comidas ya registradas."
+    form:
+      error_banner: "Corrige los errores señalados."
+      photo_cta: "Añade fotos"
+      photo_hint: "Guarda fotos del producto y de su etiqueta"
+      photo_change: "Cambiar fotos"
+      photo_remove: "Quitar foto"
+      process: "Procesar fotos"
+      processing: "Procesando…"
+      values_summary: "Valores nutricionales"
+      optional: "Opcional"
+      serving_kind_label: "Los valores son…"
+      saturated_sub: "de las cuales saturadas (g)"
+      sugars_sub: "de los cuales azúcares (g)"
+      submit: "Guardar"
+    serving_kinds:
+      weight: "por 100 g"
+      volume: "por 100 ml"
+      unit: "por unidad"
+    extraction:
+      ok: "Datos extraídos de la foto. Revísalos antes de guardar."
+      partial: "Hemos leído parte de la etiqueta. Completa lo que falte."
+      unreadable: "No hemos podido leer la etiqueta."
+      issues:
+        no_photos: "Añade al menos una foto antes de procesar."
+        blurry: "La foto está movida o desenfocada."
+        glare: "Hay brillos o sombras tapando parte de la etiqueta."
+        cropped: "La tabla nutricional se sale del encuadre."
+        no_table: "No se ve la tabla nutricional en ninguna foto."
+        partial_columns: "Parte de la tabla no se lee."
+        numbers_dont_add_up: "Las calorías no cuadran con los macronutrientes."
+        saturated_over_fat: "Las grasas saturadas superan a las grasas totales."
+        sugars_over_carbs: "Los azúcares superan a los hidratos de carbono."
+        exceeds_100g: "Los macronutrientes suman más de 100 g."
+        service_unavailable: "El servicio de lectura no responde. Inténtalo de nuevo."
+        rate_limited: "Demasiadas lecturas seguidas. Espera un momento y vuelve a intentarlo."
+    create:
+      saved: "Alimento guardado."
+    update:
+      saved: "Alimento actualizado."
+    destroy:
+      removed: "Alimento eliminado."
+  dietary_profiles:
+    edit:
+      submit: "Guardar"
+      taste_notes_label: "Gustos"
+      taste_notes_placeholder: "Escribe lo que te gusta y lo que no te gusta…"
+      allergens_label: "Alergias e intolerancias"
+      allergens_more: "Ver más alérgenos"
+      allergens_other_label: "Otros"
+      allergens_other_placeholder: "Otros alérgenos o intolerancias…"
+      health_notes_label: "Condiciones de salud relevantes (opcional)"
+      health_notes_placeholder: "Diabetes, hipertensión, colesterol…"
+    update:
+      saved: "Tus preferencias se han guardado."
+    allergens:
+      gluten: "Gluten"
+      crustaceans: "Crustáceos"
+      eggs: "Huevos"
+      fish: "Pescado"
+      peanuts: "Cacahuetes"
+      soybeans: "Soja"
+      milk: "Lácteos"
+      nuts: "Frutos de cáscara"
+      celery: "Apio"
+      mustard: "Mostaza"
+      sesame: "Sésamo"
+      sulphites: "Sulfitos"
+      lupin: "Altramuces"
+      molluscs: "Moluscos"
+  training_profiles:
+    edit:
+      title: "Entrenamiento"
+      submit: "Guardar"
+      notes_label: "Tu entrenamiento"
+      notes_placeholder: "A la semana hago dos días de gimnasio y tres de correr…"
+      notes_hint: "El resumen se guarda solo mientras escribes; los bloques, uno a uno."
+      saved_inline: "Guardado ✓"
+      blocks_title: "Bloques"
+      blocks_sub: "Detalla rutinas concretas (opcional)"
+      add_block: "Añadir bloque"
+    update:
+      saved: "Tu entrenamiento se ha guardado."
+  training_blocks:
+    form:
+      error_banner: "Corrige los errores señalados."
+      name_label: "Nombre"
+      name_placeholder: "Gimnasio, carrera…"
+      description_label: "Descripción"
+      description_placeholder: "En qué consiste"
+      days_label: "Días"
+      schedule_label: "Horario"
+      schedule_placeholder: "19h, por la mañana…"
+      frequency_label: "Frecuencia"
+      frequency_placeholder: "3 veces/semana…"
+      cancel: "Descartar"
+      submit: "Guardar bloque"
+    training_block:
+      schedule_label: "Horario"
+      frequency_label: "Frecuencia"
+      edit: "Editar"
+      delete: "Eliminar bloque"
+      delete_confirm: "¿Eliminar este bloque?"
+    create:
+      saved: "Bloque guardado."
+    update:
+      saved: "Bloque guardado."
+    destroy:
+      removed: "Bloque eliminado."
+    days:
+      mon: "L"
+      tue: "M"
+      wed: "X"
+      thu: "J"
+      fri: "V"
+      sat: "S"
+      sun: "D"
+    day_names:
+      mon: "Lunes"
+      tue: "Martes"
+      wed: "Miércoles"
+      thu: "Jueves"
+      fri: "Viernes"
+      sat: "Sábado"
+      sun: "Domingo"
+  theory:
+    index:
+      title: "Teoría"
+      eyebrow: "Enfoques"
+      your_goal: "Tu objetivo"
+    show:
+      not_found: "Ese enfoque no existe."
+  languages:
+    en: "English"
+    es: "Español"
+  profiles:
+    show:
+      title: "Datos personales"
+      save: "Guardar"
+    sexes:
+      female: "Mujer"
+      male: "Hombre"
+      other: "Otro"
+    update:
+      saved: "Tus preferencias se han guardado."
+  settings:
+    show:
+      title: "Ajustes"
+      account_group: "Cuenta"
+      save_language: "Guardar"
+      change_password: "Cambiar contraseña"
+      danger_zone: "Zona de peligro"
+      delete_account_hint: "Eliminar tu cuenta borra tus datos, alimentos, comidas y conversaciones de forma permanente. Esta acción no se puede deshacer."
+      confirm_email_label: "Escribe tu correo electrónico para confirmar"
+      delete_account: "Eliminar cuenta"
+      version: "FitMeal · versión %{version}"
+    update:
+      saved: "Idioma actualizado."
+  password_changes:
+    edit:
+      submit: "Guardar"
+      error_banner: "Corrige los errores señalados."
+      current_password_label: "Contraseña actual"
+      password_label: "Nueva contraseña"
+      password_hint: "Al menos 8 caracteres."
+      password_confirmation_label: "Confirma la nueva contraseña"
+    update:
+      saved: "Contraseña actualizada."
+      wrong_current_password: "no coincide con tu contraseña actual"
+  accounts:
+    destroy:
+      deleted: "Tu cuenta se ha eliminado."
+      mismatch: "El correo electrónico no coincide. No hemos eliminado tu cuenta."
+  registrations:
+    new:
+      title: "Crea tu cuenta"
+      subtitle: "Empieza a registrar tus comidas en segundos."
+      email_label: "Correo electrónico"
+      password_label: "Contraseña"
+      password_hint: "Al menos 8 caracteres."
+      password_confirmation_label: "Confirma la contraseña"
+      submit: "Crear cuenta"
+      error_banner: "Corrige los errores señalados."
+      have_account: "¿Ya tienes cuenta?"
+      sign_in: "Inicia sesión"
+    create:
+      rate_limited: "Inténtalo de nuevo más tarde."
+  sessions:
+    new:
+      title: "Bienvenido de nuevo"
+      subtitle: "Inicia sesión para continuar."
+      email_label: "Correo electrónico"
+      password_label: "Contraseña"
+      submit: "Iniciar sesión"
+      forgot_password: "¿Has olvidado tu contraseña?"
+      no_account: "¿Nuevo en FitMeal?"
+      sign_up: "Crear cuenta"
+    create:
+      invalid_credentials: "Prueba con otro correo electrónico o contraseña."
+      rate_limited: "Inténtalo de nuevo más tarde."
+  passwords:
+    new:
+      title: "¿Has olvidado tu contraseña?"
+      subtitle: "Te enviaremos un enlace para restablecerla."
+      email_label: "Correo electrónico"
+      submit: "Enviar instrucciones"
+      back_to_sign_in: "Volver a iniciar sesión"
+    create:
+      instructions_sent: "Instrucciones enviadas (si existe un usuario con ese correo electrónico)."
+      rate_limited: "Inténtalo de nuevo más tarde."
+    edit:
+      title: "Actualiza tu contraseña"
+      subtitle: "Elige una nueva contraseña."
+      password_label: "Nueva contraseña"
+      password_confirmation_label: "Repite la nueva contraseña"
+      submit: "Guardar"
+    update:
+      password_reset: "La contraseña se ha restablecido."
+      passwords_mismatch: "Las contraseñas no coinciden."
+    invalid_token: "El enlace para restablecer la contraseña no es válido o ha caducado."
+  passwords_mailer:
+    reset:
+      subject: "Restablece tu contraseña"
+      body_html: "Puedes restablecer tu contraseña en %{link}. Este enlace caducará en %{expires_in}."
+      link_text: "esta página de restablecimiento"
+      body_text: "Puedes restablecer tu contraseña durante los próximos %{expires_in} en esta página: %{url}"

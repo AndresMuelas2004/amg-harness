@@ -1,0 +1,45 @@
+<% content_for :title, t(".title") %>
+<h2 class="auth__title"><%= t(".title") %></h2>
+<p class="auth__lead"><%= t(".subtitle") %></p>
+
+<%= render "shared/google" %>
+
+<%= form_with model: @user, url: registration_path do |form| %>
+  <% if @user.errors.any? %>
+    <div class="banner banner--error"><%= t(".error_banner") %></div>
+  <% end %>
+
+  <div class="field <%= "field--error" if @user.errors[:email_address].any? %>">
+    <%= form.label :email_address, t(".email_label"), class: "field__label" %>
+    <%= form.email_field :email_address, class: "field__control", required: true,
+          autofocus: true, autocomplete: "username" %>
+    <% @user.errors[:email_address].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <div class="field <%= "field--error" if @user.errors[:password].any? %>">
+    <%= form.label :password, t(".password_label"), class: "field__label" %>
+    <%= form.password_field :password, class: "field__control", required: true,
+          autocomplete: "new-password", minlength: 8, maxlength: 72 %>
+    <p class="field__hint"><%= t(".password_hint") %></p>
+    <% @user.errors[:password].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <div class="field <%= "field--error" if @user.errors[:password_confirmation].any? %>">
+    <%= form.label :password_confirmation, t(".password_confirmation_label"), class: "field__label" %>
+    <%= form.password_field :password_confirmation, class: "field__control", required: true,
+          autocomplete: "new-password", maxlength: 72 %>
+    <% @user.errors[:password_confirmation].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <%= form.submit t(".submit"), class: "btn btn--primary btn--block" %>
+<% end %>
+
+<p class="auth__alt">
+  <%= t(".have_account") %> <%= link_to t(".sign_in"), new_session_path %>
+</p>

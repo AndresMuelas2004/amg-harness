@@ -1,0 +1,10 @@
+<%# The agent, one tap from every section: a pill docked at the foot of the content
+    column. Sticky rather than fixed, so it inherits the column's width and its
+    desktop centering; a short screen floats it to the bottom, a long one simply
+    scrolls beneath it. See docs/views.md. %>
+<div class="agent-dock">
+  <%= link_to agent_path, class: "agent-dock__btn" do %>
+    <span class="agent-dock__icon"><%= render "shell/icon", name: "robot" %></span>
+    <span class="agent-dock__label"><%= t("shell.agent_dock.label") %></span>
+  <% end %>
+</div>

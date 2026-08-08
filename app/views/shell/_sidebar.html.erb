@@ -1,0 +1,36 @@
+<%# Desktop navigation. Collapses to an icon rail via the sidebar controller;
+    fully usable with JavaScript disabled (it just stays expanded). %>
+<aside class="sidebar" data-controller="sidebar" data-sidebar-collapsed-class="sidebar--collapsed">
+  <div class="sidebar__head">
+    <span class="sidebar__brand">FitMeal</span>
+    <button type="button" class="sidebar__toggle" data-action="sidebar#toggle"
+            aria-label="<%= t("nav.toggle_sidebar") %>" title="<%= t("nav.toggle_sidebar") %>">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="sidebar__nav">
+    <% nav_sections.each do |section| %>
+      <%= link_to section[:path],
+            class: "nav-link#{' nav-link--active' if active_section?(section)}",
+            aria: { current: ("page" if active_section?(section)) } do %>
+        <%= render "shell/icon", name: section[:key] %>
+        <span class="nav-link__label"><%= t("nav.#{section[:key]}") %></span>
+      <% end %>
+    <% end %>
+  </nav>
+
+  <div class="sidebar__user">
+    <span class="avatar" aria-hidden="true"><%= Current.user&.email_address&.first&.upcase %></span>
+    <span class="sidebar__email"><%= Current.user&.email_address %></span>
+    <%= button_to session_path, method: :delete,
+          class: "sidebar__signout", title: t("nav.sign_out"),
+          aria: { label: t("nav.sign_out") } do %>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+      </svg>
+    <% end %>
+  </div>
+</aside>

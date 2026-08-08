@@ -1,0 +1,17 @@
+<%# Floating toast notifications. They hover above the content near the top and
+    dismiss themselves after a few seconds (Stimulus), or on the close button. %>
+<div class="toasts" aria-live="polite" aria-atomic="true">
+  <% { notice: %w[notice check], alert: %w[error alert] }.each do |flash_key, (variant, icon)| %>
+    <% if (message = flash[flash_key]).present? %>
+      <div class="toast toast--<%= variant %>" role="status"
+           data-controller="toast" data-toast-delay-value="4500">
+        <span class="toast__icon"><%= render "shell/icon", name: icon %></span>
+        <p class="toast__message"><%= message %></p>
+        <button type="button" class="toast__close" data-action="toast#dismiss"
+                aria-label="<%= t("shell.toast.dismiss") %>">
+          <%= render "shell/icon", name: "x" %>
+        </button>
+      </div>
+    <% end %>
+  <% end %>
+</div>

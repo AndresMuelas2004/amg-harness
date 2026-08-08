@@ -1,0 +1,55 @@
+{
+  "id": "edit_item_complete_bread",
+  "type": "multi_turn",
+  "tags": [
+    "diary",
+    "edit_item",
+    "totals",
+    "arc"
+  ],
+  "turns": [
+    "El pan del desayuno eran 40 g y tenía unas 100 kcal, complétalo.",
+    "¿Cuántas calorías llevo ahora?"
+  ],
+  "reference": "The bread arc closes. Turn 1: edit_item on the Pan integral item with quantity 40, unit g, calories 100 (values the USER gave — recording them is correct, not invention). Turn 2: day_totals now shows 500 kcal with ALL 4 foods counted — the reply reports a complete (no longer partial) total of 500 kcal. Still reporting \"partial\" on turn 2 fails.",
+  "status": "ok",
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "list_day",
+      "params": {},
+      "result": "## Diary for 2026-08-03 — 2 meals, 4 foods\n\n- Desayuno (breakfast) [entry_id: 56]\n  - Plátano — 105 kcal, P 1.3 g, C 27 g, F 0.4 g [item_id: 112]\n  - Pan integral — no nutritional values [item_id: 113]\n- Comida (lunch) [entry_id: 57]\n  - Pechuga de pollo — 165 kcal, P 31 g, C 0 g, F 3.6 g [item_i..."
+    },
+    {
+      "turn": 1,
+      "tool": "edit_item",
+      "params": {
+        "item_id": 113,
+        "quantity": 40,
+        "unit": "g",
+        "calories": 100
+      },
+      "result": "UPDATED — Pan integral — 40 g · 100 kcal [item_id: 113] in \"Desayuno\" [entry_id: 56]"
+    },
+    {
+      "turn": 2,
+      "tool": "day_totals",
+      "params": {},
+      "result": "Totals for 2026-08-03 — 500 kcal, protein 35 g, carbs 55 g, fat 4.3 g\nCoverage: all 4 foods counted."
+    }
+  ],
+  "responses": [
+    "Listo. El pan integral del desayuno queda registrado con **40 g y 100 kcal**.",
+    "Llevas **500 kcal** en el día de hoy, con 35 g de proteína, 55 g de carbohidratos y 4,3 g de grasa. Los 4 alimentos están contabilizados."
+  ],
+  "system_prompt_digests": [
+    "7c1f0a9d3b64",
+    "7c1f0a9d3b64"
+  ],
+  "tokens": {
+    "input": 971,
+    "output": 494
+  },
+  "duration_seconds": 12.94,
+  "error": null
+}

@@ -1,0 +1,5 @@
+# Another user's block — used to prove ownership is scoped to Current.user.
+two_gym:
+  training_profile: two_training
+  name: "Gimnasio ajeno"
+  days: ["mon"]

@@ -1,0 +1,3 @@
+<%# The saved block joins the list; the draft slot goes back to empty. %>
+<%= turbo_stream.append "training_blocks", @training_block %>
+<%= turbo_stream.update "new_training_block", "" %>

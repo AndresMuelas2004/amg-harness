@@ -1,0 +1,56 @@
+<% content_for :page_title, t(".title") %>
+<% content_for :topbar_back, root_path %>
+
+<div class="settings">
+  <section class="settings-group">
+    <h2 class="eyebrow settings-group__title"><%= t(".account_group") %></h2>
+    <div class="settings-card">
+      <%= form_with model: Current.user, url: settings_path, method: :patch,
+            html: { id: "language_form", class: "settings-row settings-row--lang" } do |form| %>
+        <span class="settings-row__label"><%= User.human_attribute_name(:language) %></span>
+        <div class="settings-row__control">
+          <div class="lang-toggle">
+            <% %w[es en].each do |code| %>
+              <label class="lang-toggle__option">
+                <%= form.radio_button :language, code, class: "lang-toggle__input" %>
+                <span class="lang-toggle__pill"><%= t("languages.#{code}") %></span>
+              </label>
+            <% end %>
+          </div>
+          <button type="submit" class="btn btn--primary btn--sm"><%= t(".save_language") %></button>
+        </div>
+      <% end %>
+
+      <% if Current.user.password_digest.present? %>
+        <%= link_to edit_password_change_path, class: "settings-row settings-row--link" do %>
+          <span class="settings-row__label"><%= t(".change_password") %></span>
+          <span class="settings-row__chev"><%= render "shell/icon", name: "forward" %></span>
+        <% end %>
+      <% end %>
+
+      <%= button_to session_path, method: :delete, class: "settings-row settings-row--link" do %>
+        <span class="settings-row__label"><%= t("nav.sign_out") %></span>
+        <span class="settings-row__chev"><%= render "shell/icon", name: "signout" %></span>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="settings-group settings-group--danger">
+    <h2 class="eyebrow settings-group__title"><%= t(".danger_zone") %></h2>
+    <div class="settings-card settings-card--danger">
+      <p class="settings-card__hint"><%= t(".delete_account_hint") %></p>
+      <%= form_with url: account_path, method: :delete, html: { class: "settings-card__form" } do %>
+        <div class="field">
+          <label class="field__label" for="account_email_address"><%= t(".confirm_email_label") %></label>
+          <%= email_field_tag :email_address, nil, id: "account_email_address",
+                class: "field__control", autocomplete: "off", required: true %>
+        </div>
+        <button type="submit" class="btn btn--danger btn--block"><%= t(".delete_account") %></button>
+      <% end %>
+    </div>
+  </section>
+
+  <footer class="settings-footer">
+    <p class="settings-footer__text"><%= t(".version", version: Fitmeal::VERSION) %></p>
+  </footer>
+</div>

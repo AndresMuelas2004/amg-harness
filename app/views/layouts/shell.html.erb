@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%= render "layouts/head" %>
+  </head>
+  <body>
+    <div class="app-shell">
+      <%= render "shell/sidebar" %>
+      <div class="app-main">
+        <%= render "shell/topbar" %>
+        <main class="app-content">
+          <%= render "shell/flash" %>
+          <%= yield %>
+          <%= render "shell/agent_dock" if agent_dock? %>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

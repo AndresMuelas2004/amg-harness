@@ -1,0 +1,53 @@
+<%# Eating profile: free-text tastes, tappable allergen chips + "otros", and a
+    free-text health field. The submit lives in the top bar (form-associated),
+    like the food form. See docs/views.md. %>
+<% content_for :topbar_back, foods_path %>
+<% content_for :topbar_actions do %>
+  <button type="submit" form="dietary_profile_form" class="btn btn--primary btn--sm"><%= t(".submit") %></button>
+<% end %>
+
+<%= form_with model: @dietary_profile, url: dietary_profile_path, method: :patch,
+      html: { id: "dietary_profile_form" } do |form| %>
+  <div class="field">
+    <%= form.label :taste_notes, t(".taste_notes_label"), class: "field__label" %>
+    <%= form.text_area :taste_notes, class: "field__control", rows: 4,
+          placeholder: t(".taste_notes_placeholder") %>
+  </div>
+
+  <div class="field">
+    <span class="field__label"><%= t(".allergens_label") %></span>
+    <div class="chips">
+      <%# A hidden empty value keeps the param present so deselecting all clears it. %>
+      <%= hidden_field_tag "dietary_profile[allergens][]", "" %>
+      <%= render partial: "allergen_chip", collection: DietaryProfile::DEFAULT_ALLERGENS,
+            as: :allergen, locals: { selected: @dietary_profile.allergens } %>
+    </div>
+
+    <%# The six rarer allergens stay one tap away — opened already when the user
+        has one of them picked, so a saved choice is never hidden. %>
+    <details class="disclosure"<%= " open" if (DietaryProfile::MORE_ALLERGENS & @dietary_profile.allergens).any? %>>
+      <summary>
+        <%= t(".allergens_more") %>
+        <span class="disclosure__chev"><%= render "shell/icon", name: "chevron_down" %></span>
+      </summary>
+      <div class="disclosure__panel">
+        <div class="chips">
+          <%= render partial: "allergen_chip", collection: DietaryProfile::MORE_ALLERGENS,
+                as: :allergen, locals: { selected: @dietary_profile.allergens } %>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="field">
+    <%= form.label :allergens_other, t(".allergens_other_label"), class: "field__label" %>
+    <%= form.text_field :allergens_other, class: "field__control",
+          placeholder: t(".allergens_other_placeholder") %>
+  </div>
+
+  <div class="field">
+    <%= form.label :health_notes, t(".health_notes_label"), class: "field__label" %>
+    <%= form.text_area :health_notes, class: "field__control", rows: 3,
+          placeholder: t(".health_notes_placeholder") %>
+  </div>
+<% end %>

@@ -1,0 +1,15 @@
+<% content_for :title, t(".title") %>
+<h2 class="auth__title"><%= t(".title") %></h2>
+<p class="auth__lead"><%= t(".subtitle") %></p>
+
+<%= form_with url: passwords_path do |form| %>
+  <div class="field">
+    <%= form.label :email_address, t(".email_label"), class: "field__label" %>
+    <%= form.email_field :email_address, class: "field__control", required: true,
+          autofocus: true, autocomplete: "username", value: params[:email_address] %>
+  </div>
+
+  <%= form.submit t(".submit"), class: "btn btn--primary btn--block" %>
+<% end %>
+
+<p class="auth__alt"><%= link_to t(".back_to_sign_in"), new_session_path %></p>

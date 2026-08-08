@@ -1,0 +1,41 @@
+<%# Month calendar — visualisation and jump-to-day only. Marks days that have
+    entries, highlights today; every day links to its diary. See views.md. %>
+<% content_for :page_title, t(".title") %>
+<% content_for :topbar_back, diary_path %>
+
+<nav class="cal-nav" aria-label="<%= t(".title") %>">
+  <%= link_to diary_calendar_path(month: @month.prev_month.strftime("%Y-%m")),
+        class: "cal-nav__btn", aria: { label: t(".prev_month") } do %>
+    <%= render "shell/icon", name: "back" %>
+  <% end %>
+  <span class="cal-nav__label"><%= l(@month, format: :calendar_month).capitalize %></span>
+  <%= link_to diary_calendar_path(month: @month.next_month.strftime("%Y-%m")),
+        class: "cal-nav__btn", aria: { label: t(".next_month") } do %>
+    <%= render "shell/icon", name: "forward" %>
+  <% end %>
+</nav>
+
+<div class="cal">
+  <div class="cal__weekdays" aria-hidden="true">
+    <% (@month.beginning_of_week..@month.beginning_of_week + 6).each do |day| %>
+      <span class="cal__weekday"><%= l(day, format: :calendar_weekday) %></span>
+    <% end %>
+  </div>
+
+  <div class="cal__grid">
+    <% (@month.beginning_of_week..@month.end_of_month.end_of_week).each do |day| %>
+      <% if day.month == @month.month %>
+        <%= link_to diary_path(date: day.iso8601),
+              class: class_names("cal__day",
+                "cal__day--logged": @logged_days.include?(day),
+                "cal__day--today": day == Date.current),
+              aria: { label: l(day, format: :diary_day),
+                      current: ("date" if day == Date.current) } do %>
+          <span class="cal__num"><%= day.day %></span>
+        <% end %>
+      <% else %>
+        <span class="cal__day cal__day--pad" aria-hidden="true"><%= day.day %></span>
+      <% end %>
+    <% end %>
+  </div>
+</div>

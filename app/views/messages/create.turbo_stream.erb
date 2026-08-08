@@ -1,0 +1,9 @@
+<% if @message %>
+  <%= turbo_stream.remove "agent_empty" %>
+  <%= turbo_stream.before "answer_stream" do %>
+    <%= render "messages/message", message: @message %>
+  <% end %>
+  <%= turbo_stream.replace "answer_stream" do %>
+    <%= render "messages/stream" %>
+  <% end %>
+<% end %>

@@ -1,0 +1,5 @@
+<%# A saved block in edit mode: the form takes over that block's own frame, so the
+    card swaps in place and the rest of the screen stays put. %>
+<%= turbo_frame_tag @training_block do %>
+  <%= render "form", training_block: @training_block %>
+<% end %>

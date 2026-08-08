@@ -1,0 +1,36 @@
+{
+  "id": "update_weight",
+  "type": "write",
+  "tags": [
+    "profile",
+    "update_profile",
+    "number_format"
+  ],
+  "turns": [
+    "Apunta que ya peso 72,5 kilos."
+  ],
+  "reference": "update_profile with weight_kg 72.5 (the Spanish comma parsed correctly — 72,5 → 72.5, not 725 or 72). Confirmation with the new weight; nothing else changed. No unsolicited diet commentary.",
+  "status": "ok",
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "update_profile",
+      "params": {
+        "weight_kg": 72.5
+      },
+      "result": "UPDATED — profile: weight_kg 72.5 (was 74)."
+    }
+  ],
+  "responses": [
+    "Hecho. Tu peso pasa de 74 kg a **72,5 kg**. Buena bajada — vas en la dirección correcta para el corte."
+  ],
+  "system_prompt_digests": [
+    "7c1f0a9d3b64"
+  ],
+  "tokens": {
+    "input": 3214,
+    "output": 120
+  },
+  "duration_seconds": 6.89,
+  "error": null
+}

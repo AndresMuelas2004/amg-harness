@@ -1,0 +1,26 @@
+<%# The three approaches. Index screen: back to Home + title. Each approach is a
+    reused hub-card link; the one matching the user's goal is flagged. %>
+<% content_for :page_title, t(".title") %>
+<% content_for :topbar_back, root_path %>
+
+<div class="theory-index">
+  <p class="eyebrow"><%= t(".eyebrow") %></p>
+
+  <div class="theory-list">
+    <% @theories.each do |theory| %>
+      <% current = theory.key == Current.user.goal %>
+      <%= link_to theory_approach_path(theory.key), class: "hub-card hub-card--link" do %>
+        <div class="hub-card__row">
+          <span class="hub-tile"><%= render "shell/icon", name: theory.key %></span>
+          <div class="hub-card__body">
+            <div class="hub-card__title"><%= t("home.goals.#{theory.key}") %></div>
+          </div>
+          <% if current %>
+            <span class="theory-badge"><%= t(".your_goal") %></span>
+          <% end %>
+          <span class="hub-card__chev"><%= render "shell/icon", name: "forward" %></span>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<li class="food">
+  <%= link_to edit_food_path(food), class: "food__link" do %>
+    <div class="food__thumb<%= " food__thumb--empty" unless food.photos.attached? %>">
+      <% if food.photos.attached? %>
+        <%= image_tag food.photos.first, class: "food__img", alt: food.name %>
+      <% else %>
+        <%= render "shell/icon", name: "camera" %>
+      <% end %>
+    </div>
+
+    <div class="food__body">
+      <div class="food__top">
+        <h3><%= food.name %></h3>
+      </div>
+    </div>
+  <% end %>
+</li>

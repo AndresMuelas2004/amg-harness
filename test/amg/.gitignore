@@ -1,0 +1,11 @@
+# Raw run output is ephemeral (regenerated every run). Diagnostics are kept.
+results/raw/
+# Judge and optimizer working fragments — the assembled diagnostic is the artifact.
+results/verdicts/
+results/proposals/
+# Neutral A/B copies handed to the comparison judge (no run timestamp in the path).
+results/cmp-inputs/
+# Generated scenario batches are staging, not dataset: what survives review is promoted
+# into scenarios.yml by hand. The pattern keeps the two hand-written files that live
+# directly in generated/ — seeded-world.md and axes.md.
+generated/*/

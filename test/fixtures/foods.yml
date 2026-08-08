@@ -1,0 +1,19 @@
+salmon:
+  user: one
+  name: Salmón fresco
+  serving_kind: weight
+  calories: 208
+  protein_g: 20
+  carbs_g: 0
+  fat_g: 13
+
+# A food with only a name — no photo, no serving_kind, no values.
+oats:
+  user: one
+  name: Avena
+
+others_yogurt:
+  user: two
+  name: Yogur ajeno
+  serving_kind: unit
+  calories: 130

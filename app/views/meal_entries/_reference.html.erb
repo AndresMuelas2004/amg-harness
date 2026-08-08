@@ -1,0 +1,23 @@
+<%# One inline reference: a linked meal_item covering a span of the title. Carries
+    its nested-attributes hidden fields plus data-* the editor reads on connect to
+    rebuild the highlight overlay. New references are appended client-side with
+    matching markup. Locals: item, index. %>
+<% prefix = "meal_entry[meal_items_attributes][#{index}]" %>
+<span class="ref-tag" data-ref
+      data-id="<%= item.id %>"
+      data-food-id="<%= item.food_id %>"
+      data-name="<%= item.name %>"
+      data-start="<%= item.text_start %>"
+      data-length="<%= item.text_length %>">
+  <input type="hidden" name="<%= prefix %>[id]" value="<%= item.id %>">
+  <input type="hidden" name="<%= prefix %>[food_id]" value="<%= item.food_id %>">
+  <input type="hidden" name="<%= prefix %>[name]" value="<%= item.name %>">
+  <input type="hidden" name="<%= prefix %>[text_start]" value="<%= item.text_start %>">
+  <input type="hidden" name="<%= prefix %>[text_length]" value="<%= item.text_length %>">
+  <input type="hidden" name="<%= prefix %>[_destroy]" value="0">
+  <span class="ref-tag__label"><%= item.name %></span>
+  <button type="button" class="ref-tag__x" data-action="meal-items#removeRef"
+          aria-label="<%= t("meal_entries.form.unlink") %>">
+    <%= render "shell/icon", name: "x" %>
+  </button>
+</span>

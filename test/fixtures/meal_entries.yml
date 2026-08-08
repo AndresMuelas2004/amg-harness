@@ -1,0 +1,25 @@
+today_breakfast:
+  user: one
+  title: Café y tostadas
+  meal_type: breakfast
+  eaten_at: <%= Time.current.change(hour: 8) %>
+
+today_lunch:
+  user: one
+  title: Salmón con patatas
+  meal_type: lunch
+  eaten_at: <%= Time.current.change(hour: 14) %>
+
+others_today:
+  user: two
+  title: Comida ajena
+  meal_type: lunch
+  eaten_at: <%= Time.current.change(hour: 14) %>
+
+# A fixed past day owned by user two, used to prove the calendar only marks the
+# signed-in user's days (user one has nothing in January 2020).
+others_old:
+  user: two
+  title: Comida ajena antigua
+  meal_type: lunch
+  eaten_at: 2020-01-15 14:00:00

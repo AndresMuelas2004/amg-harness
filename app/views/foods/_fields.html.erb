@@ -1,0 +1,65 @@
+<%# The half of the form an extraction can fill: identity, then the nutritional
+    label behind its disclosure. It lives apart from the photo field so a
+    turbo_stream can swap these in carrying values without touching the <input>
+    that holds the picked files — which is what lets "Guardar" still send the
+    photos afterwards. Keys stay under foods.form.*: same screen, split only for
+    rendering. %>
+<% food = form.object %>
+
+<% if food.errors.any? %>
+  <div class="banner banner--error"><%= t("foods.form.error_banner") %></div>
+<% end %>
+
+<div class="field <%= "field--error" if food.errors[:name].any? %>">
+  <%= form.label :name, class: "field__label" %>
+  <%= form.text_field :name, class: "field__control", required: true, autofocus: true %>
+  <% food.errors[:name].each do |message| %>
+    <p class="field__error"><%= message %></p>
+  <% end %>
+</div>
+
+<div class="field">
+  <%= form.label :brand, class: "field__label" %>
+  <%= form.text_field :brand, class: "field__control" %>
+</div>
+
+<div class="field">
+  <%= form.label :description, class: "field__label" %>
+  <%= form.text_area :description, class: "field__control", rows: 2 %>
+</div>
+
+<details class="disclosure" <%= "open" if food.values? %>>
+  <summary>
+    <%= t("foods.form.values_summary") %>
+    <span class="disclosure__meta"><%= t("foods.form.optional") %></span>
+    <span class="disclosure__chev"><%= render "shell/icon", name: "chevron_down" %></span>
+  </summary>
+  <div class="disclosure__panel">
+    <div class="field">
+      <span class="field__label"><%= t("foods.form.serving_kind_label") %></span>
+      <div class="seg">
+        <% Food.serving_kinds.each_key do |kind| %>
+          <label>
+            <%= form.radio_button :serving_kind, kind, class: "seg__input" %>
+            <span class="seg__pill"><%= t("foods.serving_kinds.#{kind}") %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Ordered like a nutrition label; saturates/sugars sit indented under their
+        parent. All optional, decimal. Paths are spelled out because the
+        extraction renders this partial from its own controller, whose prefixes
+        don't include foods/. %>
+    <div class="nutrients">
+      <%= render "foods/nutrient_row", form: form, field: :calories %>
+      <%= render "foods/nutrient_row", form: form, field: :fat_g %>
+      <%= render "foods/nutrient_row", form: form, field: :saturated_fat_g, sub: t("foods.form.saturated_sub") %>
+      <%= render "foods/nutrient_row", form: form, field: :carbs_g %>
+      <%= render "foods/nutrient_row", form: form, field: :sugars_g, sub: t("foods.form.sugars_sub") %>
+      <%= render "foods/nutrient_row", form: form, field: :fiber_g %>
+      <%= render "foods/nutrient_row", form: form, field: :protein_g %>
+      <%= render "foods/nutrient_row", form: form, field: :salt_g %>
+    </div>
+  </div>
+</details>

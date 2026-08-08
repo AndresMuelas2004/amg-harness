@@ -1,0 +1,58 @@
+<% content_for :page_title, t(".title") %>
+<% content_for :topbar_back, root_path %>
+<% content_for :topbar_actions do %>
+  <button type="submit" form="profile_form" class="btn btn--primary btn--sm"><%= t(".save") %></button>
+<% end %>
+
+<div class="id-head">
+  <span class="avatar-lg"><%= (Current.user.name || Current.user.email_address).first.upcase %></span>
+  <div>
+    <div class="id-head__name"><%= Current.user.name || Current.user.email_address %></div>
+    <% if Current.user.name.present? %>
+      <div class="id-head__email"><%= Current.user.email_address %></div>
+    <% end %>
+  </div>
+</div>
+
+<%= form_with model: Current.user, url: profile_path, method: :patch, html: { id: "profile_form" } do |form| %>
+  <div class="profile-fields">
+    <div class="field">
+      <%= form.label :name, class: "field__label" %>
+      <%= form.text_field :name, class: "field__control", autocomplete: "given-name" %>
+    </div>
+
+    <div class="field">
+      <span class="field__label"><%= User.human_attribute_name(:sex) %></span>
+      <div class="seg">
+        <% User.sexes.each_key do |sex| %>
+          <label>
+            <%= form.radio_button :sex, sex, class: "seg__input" %>
+            <span class="seg__pill"><%= t("profiles.sexes.#{sex}") %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= form.label :date_of_birth, class: "field__label" %>
+      <%= form.date_field :date_of_birth, class: "field__control", max: Date.current.iso8601 %>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <%= form.label :height_cm, class: "field__label" %>
+        <div class="unit">
+          <%= form.number_field :height_cm, class: "field__control", inputmode: "numeric", min: 0, step: 1 %>
+          <span class="unit__suffix">cm</span>
+        </div>
+      </div>
+      <div class="field">
+        <%= form.label :weight_kg, class: "field__label" %>
+        <div class="unit">
+          <%= form.number_field :weight_kg, class: "field__control", inputmode: "decimal", min: 0, step: "0.1" %>
+          <span class="unit__suffix">kg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

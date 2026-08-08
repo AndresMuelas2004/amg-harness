@@ -1,0 +1,25 @@
+# i18n-tasks config — https://github.com/glebm/i18n-tasks
+# Keeps es/en in lockstep. `i18n-tasks health` runs in CI.
+base_locale: es
+locales: [es, en]
+
+# Keys used dynamically, which the static scanner can't see. These are NOT dead —
+# do not "clean" them.
+ignore_unused:
+  # Rails resolves these on its own: form labels (human_attribute_name) and
+  # validation error messages.
+  - 'activerecord.*'
+  # Referenced via `l(date, format: :diary_day)`, not a literal `t()` call.
+  - 'date.formats.*'
+  # Mailer subjects are looked up by convention: <mailer>.<action>.subject.
+  - '{passwords_mailer}.*.subject'
+  # Looked up from the extraction Result's own symbols — its status, and one code
+  # per issue the model or the sanity checks reported. Never literal keys.
+  - 'foods.extraction.{ok,partial,unreadable}'
+  - 'foods.extraction.issues.*'
+  # Chat/AI key from `chat v1`, currently unreferenced (the streaming "thinking"
+  # indicator renders animated dots, not this text). Left untouched and whitelisted
+  # here rather than edited or deleted: the chat/AI area is out of scope for the
+  # manual-features refactor, so its owners decide whether to use or drop it.
+  # See docs/planning/plan-manual-features-refactor.md (Notes — preexisting debt).
+  - 'agent.thinking'

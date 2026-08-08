@@ -1,0 +1,73 @@
+<%# Photo-forward, progressive food form. Only the name is required; brand and
+    description are optional identity fields, and the full nutritional label lives
+    behind a disclosure — filled by hand, or read off the photos with "Procesar"
+    (requirements rule 7). %>
+<%# The submit (and, on edit, the delete) live in the actions row rendered by
+    new/edit, so they share one line — hence the stable form id. %>
+<%= form_with model: food, html: { id: "food_form" } do |form| %>
+  <div class="photo-field" data-controller="photo-field"
+       data-photo-field-max-value="<%= Food::MAX_PHOTOS %>"
+       data-photo-field-remove-label-value="<%= t(".photo_remove") %>">
+    <%= form.file_field :photos, accept: "image/*", multiple: true, id: "food_photos",
+          class: "photo-field__input",
+          data: { photo_field_target: "input", action: "photo-field#preview" } %>
+
+    <%# Empty state: the big capture tile (a <label> that opens the picker). %>
+    <label class="photo-field__drop" for="food_photos"
+           data-photo-field-target="placeholder" <%= "hidden" if food.photos.attached? %>>
+      <%= render "shell/icon", name: "camera" %>
+      <b><%= t(".photo_cta") %></b>
+      <span><%= t(".photo_hint") %></span>
+    </label>
+
+    <%# Filled state: a thumbnail per photo. JS swaps in freshly-picked files; on
+        edit the server renders the stored photos here. %>
+    <div class="photo-field__grid" data-photo-field-target="grid"
+         <%= "hidden" unless food.photos.attached? %>>
+      <% food.photos.each do |photo| %>
+        <figure class="photo-field__item">
+          <%= image_tag photo, class: "photo-field__preview", alt: food.name %>
+        </figure>
+      <% end %>
+    </div>
+
+    <%# Add / change affordance — reopens the picker (also the no-JS path on edit). %>
+    <label class="photo-field__add" for="food_photos" data-photo-field-target="add"
+           <%= "hidden" unless food.photos.attached? %>>
+      <%= render "shell/icon", name: "camera" %>
+      <span><%= t(".photo_change") %></span>
+    </label>
+
+    <template data-photo-field-target="icon"><%= render "shell/icon", name: "trash" %></template>
+
+    <%# Reads the label off the photos just picked: posts them on their own to the
+        extraction endpoint (Turbo drops the form's _method override for it) and
+        swaps the fields below back in, filled. The files stay in the input, so
+        "Guardar" still carries them. JS reveals this once something is picked —
+        which is also why editing only ever re-reads freshly added photos. %>
+    <%# formnovalidate is what makes "fill it all from the photo" possible: this is
+        a submit of the food form, so without it the browser would demand the
+        required name before letting the photos through — and the name is one of
+        the things the photo is meant to supply. %>
+    <button type="submit" formaction="<%= food_extraction_path %>" formmethod="post"
+            formnovalidate
+            class="btn btn--ghost btn--block photo-field__extract"
+            data-photo-field-target="extract"
+            data-turbo-submits-with="<%= t(".processing") %>" hidden>
+      <%= t(".process") %>
+    </button>
+  </div>
+
+  <%# Filled in by the extraction: what it made of the photos, above the fields
+      it just wrote. The outer role="status" region is the one a screen reader
+      subscribes to — it must never itself be replaced, or there is nothing left
+      announcing changes; only its content (#extraction_result, swapped by the
+      turbo streams) changes underneath it. %>
+  <div role="status">
+    <div id="extraction_result"></div>
+  </div>
+
+  <div id="food_fields">
+    <%= render "fields", form: form %>
+  </div>
+<% end %>

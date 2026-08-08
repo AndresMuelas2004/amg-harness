@@ -1,0 +1,16 @@
+<%# The food rebuilt in memory renders the very same fields, now carrying values.
+    Only these two boxes move: the photo field sits outside both, so the picked
+    files survive the swap and go out with "Guardar". %>
+<%= turbo_stream.replace "extraction_result" do %>
+  <div id="extraction_result">
+    <%= render "result", result: @result %>
+  </div>
+<% end %>
+
+<%= turbo_stream.replace "food_fields" do %>
+  <div id="food_fields">
+    <%= fields model: @food do |form| %>
+      <%= render "foods/fields", form: form %>
+    <% end %>
+  </div>
+<% end %>

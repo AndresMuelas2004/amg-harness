@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%= render "layouts/head" %>
+  </head>
+  <body class="auth-body">
+    <div class="auth">
+      <aside class="auth__brand">
+        <div class="auth__brand-inner">
+          <p class="eyebrow auth__eyebrow">FitMeal</p>
+          <h2 class="auth__pitch"><%= t("auth.brand.pitch") %></h2>
+          <p class="auth__pitch-sub"><%= t("auth.brand.subtitle") %></p>
+        </div>
+      </aside>
+
+      <main class="auth__panel">
+        <div class="auth__card">
+          <% if flash[:alert] %>
+            <div class="banner banner--error"><%= flash[:alert] %></div>
+          <% end %>
+          <% if flash[:notice] %>
+            <div class="banner banner--notice"><%= flash[:notice] %></div>
+          <% end %>
+
+          <%= yield %>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

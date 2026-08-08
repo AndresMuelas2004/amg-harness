@@ -1,0 +1,390 @@
+en:
+  activerecord:
+    attributes:
+      user:
+        email_address: "Email"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+        name: "Name"
+        sex: "Sex"
+        date_of_birth: "Date of birth"
+        height_cm: "Height"
+        weight_kg: "Weight"
+        language: "Language"
+        current_password: "Current password"
+      food:
+        name: "Name"
+        brand: "Brand"
+        description: "Description"
+        serving_kind: "Reference"
+        calories: "Calories (kcal)"
+        protein_g: "Protein (g)"
+        carbs_g: "Carbs (g)"
+        fat_g: "Fat (g)"
+        saturated_fat_g: "Saturated fat (g)"
+        sugars_g: "Sugars (g)"
+        fiber_g: "Fibre (g)"
+        salt_g: "Salt (g)"
+      meal_entry:
+        title: "Title"
+        description: "Description"
+        meal_type: "Meal type"
+        eaten_at: "Date and time"
+    errors:
+      models:
+        user:
+          attributes:
+            date_of_birth:
+              future: "can't be in the future"
+  nav:
+    home: "Home"
+    agent: "Agent"
+    diary: "My meals"
+    foods: "Food preferences"
+    training: "Training"
+    theory: "Theory"
+    profile: "Personal data"
+    settings: "Settings"
+    toggle_sidebar: "Toggle sidebar"
+    sign_out: "Sign out"
+  shell:
+    agent_dock:
+      label: "fitnesBot"
+    composer:
+      label: "Message the agent"
+      placeholder: "Message the agent…"
+      attach: "Add attachment"
+      send: "Send"
+    toast:
+      dismiss: "Dismiss"
+    back: "Back"
+  auth:
+    google: "Continue with Google"
+    or: "or"
+    google_failure: "We couldn't sign you in with Google. Please try again."
+    brand:
+      pitch: "Nutrition you can just talk to."
+      subtitle: "Log your meals by chatting or speaking. No macro spreadsheets, no friction."
+  agent:
+    thinking: "Thinking…"
+    error: "Something went wrong. Please try again."
+    show:
+      title: "Agent"
+      eyebrow: "FitMeal"
+      empty_title: "What did you eat?"
+      empty_hint: "Tell me about your meals, ask about your nutrition, or log your day. I'm here to help."
+  home:
+    show:
+      title: "FitMeal"
+    goal:
+      title: "Goal"
+      current: "Currently: %{goal}"
+      none: "Choose your goal"
+    goals:
+      balanced: "Balanced diet"
+      bulk: "Bulk"
+      cut: "Cut"
+    cards:
+      theory:
+        title: "Theory"
+        sub: "Understand each approach"
+      profile:
+        title: "Personal data"
+        sub: "Age, weight and height"
+      foods:
+        title: "Food preferences"
+        sub: "Your catalog and tastes"
+      training:
+        title: "Training"
+        sub: "Your routine and schedule"
+      diary:
+        title: "My meals"
+        sub: "Log and review what you eat"
+      agent:
+        title: "fitnesBot"
+        sub: "Your AI fitness assistant"
+  goals:
+    update:
+      saved: "Goal updated."
+      invalid: "We couldn't change your goal."
+  diary:
+    show:
+      title: "My meals"
+      today: "Today"
+      yesterday: "Yesterday"
+      prev_day: "Previous day"
+      next_day: "Next day"
+      calendar: "View calendar"
+      register: "Log a meal"
+      quick_placeholder: "What did you eat?"
+      empty_body: "Nothing logged this day — start above with a title."
+    calendar:
+      title: "Calendar"
+      prev_month: "Previous month"
+      next_month: "Next month"
+  meal_entries:
+    form:
+      error_banner: "Please fix the highlighted errors."
+      title_label: "What did you eat?"
+      title_hint: "Write it in your own words; link catalog foods from the 3rd letter."
+      meal_type_label: "Type"
+      note_label: "Note"
+      from_catalog: "Catalog"
+      unlink: "Remove link"
+      submit: "Save"
+      delete: "Delete meal"
+      delete_confirm: "Delete this meal?"
+    meal_types:
+      breakfast: "Breakfast"
+      lunch: "Lunch"
+      snack: "Snack"
+      dinner: "Dinner"
+    create:
+      saved: "Meal saved."
+      invalid: "Give the meal a title."
+    update:
+      saved: "Meal updated."
+    destroy:
+      removed: "Meal deleted."
+  date:
+    formats:
+      diary_day: "%A, %-d %b"
+      diary_day_short: "%-d %b"
+      calendar_month: "%B %Y"
+      calendar_weekday: "%a"
+  foods:
+    index:
+      title: "Food preferences"
+      tastes_title: "Tastes and restrictions"
+      tastes_sub: "Your tastes, allergies and health notes"
+      new: "New food"
+      empty_title: "No foods yet"
+      empty_body: "Save the ones you eat often (with a photo) to reuse them when logging your meals."
+    edit:
+      delete: "Delete food"
+      delete_confirm: "Delete this food? It won't affect meals you've already logged."
+    form:
+      error_banner: "Please fix the highlighted errors."
+      photo_cta: "Add photos"
+      photo_hint: "Save photos of the product and its label"
+      photo_change: "Change photos"
+      photo_remove: "Remove photo"
+      process: "Read the photos"
+      processing: "Reading…"
+      values_summary: "Nutritional values"
+      optional: "Optional"
+      serving_kind_label: "The values are…"
+      saturated_sub: "of which saturates (g)"
+      sugars_sub: "of which sugars (g)"
+      submit: "Save"
+    serving_kinds:
+      weight: "per 100 g"
+      volume: "per 100 ml"
+      unit: "per unit"
+    extraction:
+      ok: "Read from the photo. Check the values before saving."
+      partial: "We read part of the label. Fill in what's missing."
+      unreadable: "We couldn't read the label."
+      issues:
+        no_photos: "Add at least one photo before reading."
+        blurry: "The photo is blurred or out of focus."
+        glare: "Glare or shadow is covering part of the label."
+        cropped: "The nutrition table runs off the frame."
+        no_table: "No nutrition table is visible in any photo."
+        partial_columns: "Part of the table can't be read."
+        numbers_dont_add_up: "The calories don't match the macronutrients."
+        saturated_over_fat: "Saturates are higher than total fat."
+        sugars_over_carbs: "Sugars are higher than total carbohydrate."
+        exceeds_100g: "The macronutrients add up to more than 100 g."
+        service_unavailable: "The reading service isn't responding. Try again."
+        rate_limited: "Too many reads in a row. Wait a moment and try again."
+    create:
+      saved: "Food saved."
+    update:
+      saved: "Food updated."
+    destroy:
+      removed: "Food deleted."
+  dietary_profiles:
+    edit:
+      submit: "Save"
+      taste_notes_label: "Tastes"
+      taste_notes_placeholder: "Write what you like and what you don't…"
+      allergens_label: "Allergies and intolerances"
+      allergens_more: "See more allergens"
+      allergens_other_label: "Other"
+      allergens_other_placeholder: "Other allergens or intolerances…"
+      health_notes_label: "Relevant health conditions (optional)"
+      health_notes_placeholder: "Diabetes, hypertension, cholesterol…"
+    update:
+      saved: "Your preferences were saved."
+    allergens:
+      gluten: "Gluten"
+      crustaceans: "Crustaceans"
+      eggs: "Eggs"
+      fish: "Fish"
+      peanuts: "Peanuts"
+      soybeans: "Soybeans"
+      milk: "Milk"
+      nuts: "Tree nuts"
+      celery: "Celery"
+      mustard: "Mustard"
+      sesame: "Sesame"
+      sulphites: "Sulphites"
+      lupin: "Lupin"
+      molluscs: "Molluscs"
+  training_profiles:
+    edit:
+      title: "Training"
+      submit: "Save"
+      notes_label: "Your training"
+      notes_placeholder: "I do two gym days and three runs a week…"
+      notes_hint: "The summary saves itself as you type; blocks save one by one."
+      saved_inline: "Saved ✓"
+      blocks_title: "Blocks"
+      blocks_sub: "Detail specific routines (optional)"
+      add_block: "Add block"
+    update:
+      saved: "Your training was saved."
+  training_blocks:
+    form:
+      error_banner: "Please fix the highlighted errors."
+      name_label: "Name"
+      name_placeholder: "Gym, running…"
+      description_label: "Description"
+      description_placeholder: "What it involves"
+      days_label: "Days"
+      schedule_label: "Time"
+      schedule_placeholder: "7pm, in the morning…"
+      frequency_label: "Frequency"
+      frequency_placeholder: "3 times/week…"
+      cancel: "Discard"
+      submit: "Save block"
+    training_block:
+      schedule_label: "Time"
+      frequency_label: "Frequency"
+      edit: "Edit"
+      delete: "Delete block"
+      delete_confirm: "Delete this block?"
+    create:
+      saved: "Block saved."
+    update:
+      saved: "Block saved."
+    destroy:
+      removed: "Block deleted."
+    days:
+      mon: "M"
+      tue: "T"
+      wed: "W"
+      thu: "T"
+      fri: "F"
+      sat: "S"
+      sun: "S"
+    day_names:
+      mon: "Monday"
+      tue: "Tuesday"
+      wed: "Wednesday"
+      thu: "Thursday"
+      fri: "Friday"
+      sat: "Saturday"
+      sun: "Sunday"
+  theory:
+    index:
+      title: "Theory"
+      eyebrow: "Approaches"
+      your_goal: "Your goal"
+    show:
+      not_found: "That approach doesn't exist."
+  languages:
+    en: "English"
+    es: "Español"
+  profiles:
+    show:
+      title: "Personal data"
+      save: "Save"
+    sexes:
+      female: "Female"
+      male: "Male"
+      other: "Other"
+    update:
+      saved: "Your preferences were saved."
+  settings:
+    show:
+      title: "Settings"
+      account_group: "Account"
+      save_language: "Save"
+      change_password: "Change password"
+      danger_zone: "Danger zone"
+      delete_account_hint: "Deleting your account permanently removes your data, foods, meals and conversations. This action cannot be undone."
+      confirm_email_label: "Type your email address to confirm"
+      delete_account: "Delete account"
+      version: "FitMeal · version %{version}"
+    update:
+      saved: "Language updated."
+  password_changes:
+    edit:
+      submit: "Save"
+      error_banner: "Please fix the errors below."
+      current_password_label: "Current password"
+      password_label: "New password"
+      password_hint: "At least 8 characters."
+      password_confirmation_label: "Confirm new password"
+    update:
+      saved: "Password updated."
+      wrong_current_password: "doesn't match your current password"
+  accounts:
+    destroy:
+      deleted: "Your account has been deleted."
+      mismatch: "That email address doesn't match. We haven't deleted your account."
+  registrations:
+    new:
+      title: "Create your account"
+      subtitle: "Start logging your meals in seconds."
+      email_label: "Email"
+      password_label: "Password"
+      password_hint: "At least 8 characters."
+      password_confirmation_label: "Confirm password"
+      submit: "Create account"
+      error_banner: "Please fix the errors below."
+      have_account: "Already have an account?"
+      sign_in: "Sign in"
+    create:
+      rate_limited: "Try again later."
+  sessions:
+    new:
+      title: "Welcome back"
+      subtitle: "Sign in to continue."
+      email_label: "Email"
+      password_label: "Password"
+      submit: "Sign in"
+      forgot_password: "Forgot password?"
+      no_account: "New to FitMeal?"
+      sign_up: "Create account"
+    create:
+      invalid_credentials: "Try another email address or password."
+      rate_limited: "Try again later."
+  passwords:
+    new:
+      title: "Forgot your password?"
+      subtitle: "We'll email you a reset link."
+      email_label: "Email"
+      submit: "Email reset instructions"
+      back_to_sign_in: "Back to sign in"
+    create:
+      instructions_sent: "Password reset instructions sent (if user with that email address exists)."
+      rate_limited: "Try again later."
+    edit:
+      title: "Update your password"
+      subtitle: "Choose a new password."
+      password_label: "New password"
+      password_confirmation_label: "Repeat new password"
+      submit: "Save"
+    update:
+      password_reset: "Password has been reset."
+      passwords_mismatch: "Passwords did not match."
+    invalid_token: "Password reset link is invalid or has expired."
+  passwords_mailer:
+    reset:
+      subject: "Reset your password"
+      body_html: "You can reset your password on %{link}. This link will expire in %{expires_in}."
+      link_text: "this password reset page"
+      body_text: "You can reset your password within the next %{expires_in} on this password reset page: %{url}"

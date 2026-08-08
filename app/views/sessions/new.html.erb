@@ -1,0 +1,27 @@
+<% content_for :title, t(".title") %>
+<h2 class="auth__title"><%= t(".title") %></h2>
+<p class="auth__lead"><%= t(".subtitle") %></p>
+
+<%= render "shared/google" %>
+
+<%= form_with url: session_path do |form| %>
+  <div class="field">
+    <%= form.label :email_address, t(".email_label"), class: "field__label" %>
+    <%= form.email_field :email_address, class: "field__control", required: true,
+          autofocus: true, autocomplete: "username", value: params[:email_address] %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password, t(".password_label"), class: "field__label" %>
+    <%= form.password_field :password, class: "field__control", required: true,
+          autocomplete: "current-password", maxlength: 72 %>
+  </div>
+
+  <%= form.submit t(".submit"), class: "btn btn--primary btn--block" %>
+<% end %>
+
+<p class="auth__forgot"><%= link_to t(".forgot_password"), new_password_path %></p>
+
+<p class="auth__alt">
+  <%= t(".no_account") %> <%= link_to t(".sign_up"), new_registration_path %>
+</p>

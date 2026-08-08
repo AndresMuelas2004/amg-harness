@@ -1,0 +1,4 @@
+google_only:
+  user: three
+  provider: google_oauth2
+  uid: google-fixture-uid

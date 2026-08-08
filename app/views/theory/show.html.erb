@@ -1,0 +1,9 @@
+<%# One approach's document, rendered from its Markdown file (Theory#html) and
+    sanitized. Detail screen: back to the theory index; the approach name is the
+    top-bar title (the document's own heading repeats it in the body). %>
+<% content_for :page_title, t("home.goals.#{@theory.key}") %>
+<% content_for :topbar_back, theory_path %>
+
+<article class="prose">
+  <%= sanitize @theory.html, tags: Theory::HTML_TAGS, attributes: %w[href id] %>
+</article>

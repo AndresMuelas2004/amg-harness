@@ -1,0 +1,25 @@
+<%# Agent composer. Enter (or the send button) posts to the agent; the input
+    clears once the turn is submitted. Attach (photo → food) lands in a later
+    milestone, so it stays disabled for now. %>
+<%# turbo-permanent: a resync morph must not wipe half-typed text or focus. %>
+<%= form_with url: messages_path, id: "composer", class: "composer", aria: { label: t("shell.composer.label") },
+      data: { controller: "composer", action: "turbo:submit-end->composer#clear", turbo_permanent: true } do %>
+  <button type="button" class="composer__btn" disabled
+          title="<%= t("shell.composer.attach") %>" aria-label="<%= t("shell.composer.attach") %>">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+  </button>
+
+  <input type="text" name="content" class="composer__input"
+         placeholder="<%= t("shell.composer.placeholder") %>"
+         aria-label="<%= t("shell.composer.placeholder") %>"
+         autocomplete="off" data-composer-target="input">
+
+  <button type="submit" class="composer__btn composer__btn--send"
+          title="<%= t("shell.composer.send") %>" aria-label="<%= t("shell.composer.send") %>">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M7 11l5-5 5 5M12 6v13"/>
+    </svg>
+  </button>
+<% end %>

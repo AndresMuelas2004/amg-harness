@@ -1,0 +1,39 @@
+<% content_for :topbar_back, settings_path %>
+<% content_for :topbar_actions do %>
+  <button type="submit" form="password_change_form" class="btn btn--primary btn--sm"><%= t(".submit") %></button>
+<% end %>
+
+<%= form_with model: Current.user, url: password_change_path, method: :patch,
+      html: { id: "password_change_form" } do |form| %>
+  <% if Current.user.errors.any? %>
+    <div class="banner banner--error"><%= t(".error_banner") %></div>
+  <% end %>
+
+  <div class="field <%= "field--error" if Current.user.errors[:current_password].any? %>">
+    <%= form.label :current_password, t(".current_password_label"), class: "field__label" %>
+    <%= form.password_field :current_password, class: "field__control", required: true,
+          autocomplete: "current-password" %>
+    <% Current.user.errors[:current_password].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <div class="field <%= "field--error" if Current.user.errors[:password].any? %>">
+    <%= form.label :password, t(".password_label"), class: "field__label" %>
+    <%= form.password_field :password, class: "field__control", required: true,
+          autocomplete: "new-password", minlength: 8, maxlength: 72 %>
+    <p class="field__hint"><%= t(".password_hint") %></p>
+    <% Current.user.errors[:password].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <div class="field <%= "field--error" if Current.user.errors[:password_confirmation].any? %>">
+    <%= form.label :password_confirmation, t(".password_confirmation_label"), class: "field__label" %>
+    <%= form.password_field :password_confirmation, class: "field__control", required: true,
+          autocomplete: "new-password", maxlength: 72 %>
+    <% Current.user.errors[:password_confirmation].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+<% end %>

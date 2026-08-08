@@ -1,0 +1,38 @@
+<%# The meal entry surface: create = view = edit. The meal's text (`title`) is an
+    inline reference editor — type freely, and words matching your catalog can be
+    linked (blue) via a suggestions dropdown from the 3rd letter. Technique: a
+    native <textarea> over a highlight backdrop (see docs/views.md), so with JS
+    off it stays a plain textarea that still saves. Save/Delete/back are in the
+    top app bar. %>
+<%= form_with model: meal_entry, html: { id: "meal_entry_form" } do |form| %>
+  <% if meal_entry.errors.any? %>
+    <div class="banner banner--error"><%= t("meal_entries.form.error_banner") %></div>
+  <% end %>
+
+  <div class="field <%= "field--error" if meal_entry.errors[:title].any? %>">
+    <%= form.label :title, t(".title_label"), class: "field__label" %>
+
+    <%= render "meal_entries/title_editor", form: form, meal_entry: meal_entry, autofocus: true %>
+
+    <% meal_entry.errors[:title].each do |message| %>
+      <p class="field__error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <div class="field">
+    <span class="field__label"><%= t(".meal_type_label") %></span>
+    <div class="seg">
+      <% MealEntry.meal_types.each_key do |type| %>
+        <label>
+          <%= form.radio_button :meal_type, type, class: "seg__input" %>
+          <span class="seg__pill"><%= t("meal_entries.meal_types.#{type}") %></span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, t(".note_label"), class: "field__label" %>
+    <%= form.text_area :description, class: "field__control", rows: 3 %>
+  </div>
+<% end %>

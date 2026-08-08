@@ -1,0 +1,4 @@
+# Another user's profile — used to prove ownership is scoped to Current.user.
+two_training:
+  user: two
+  notes: "Perfil ajeno"
